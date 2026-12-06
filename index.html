@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>도봉구 여행 가이드</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=3">
     <script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=oajp4iaaz3"></script>
 </head>
 <body>
@@ -161,6 +161,10 @@
                 </div>
             </div>
             <div id="wishRouteBox" class="wish-route-box">
+                <div class="wish-route-head">
+                    <span id="wishRouteTitle">코스 경로 안내</span>
+                    <button class="delete-btn" onclick="closeWishRoute()">✕ 경로 닫기</button>
+                </div>
                 <div id="wishRouteSummary"></div>
                 <div id="wishTransitSteps"></div>
                 <div id="wishMap"></div>
@@ -202,10 +206,10 @@
 
     <footer>
         <p class="footer-title">도봉구 여행 가이드</p>
-        <p>장소 제보 및 문의: <a class="footer-link" href="mailto:dobong_guide@example.com">pelka0605@naver.com</a></p>
+        <p>장소 제보 및 문의: <a class="footer-link" href="mailto:pelka0605@naver.com">pelka0605@naver.com</a></p>
     </footer>
 
     <button id="topBtn" onclick="goTop()">▲ TOP</button>
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>

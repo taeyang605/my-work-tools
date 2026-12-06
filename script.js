@@ -1263,6 +1263,13 @@ function getRoutableWishPlaces() {
     return wishList.filter((w) => w.category !== "교통" && (w.map || (w.lat && w.lng)));
 }
 
+function closeWishRoute() {
+    document.getElementById("wishRouteBox").style.display = "none";
+    document.getElementById("wishRouteSummary").innerHTML = "";
+    document.getElementById("wishTransitSteps").innerHTML = "";
+    document.getElementById("wishMap").innerHTML = "";
+}
+
 function drawWishRoute() {
     document.getElementById("wishTransitSteps").innerHTML = "";
     const places = getRoutableWishPlaces();
@@ -1270,6 +1277,7 @@ function drawWishRoute() {
     if (places.length > 7) return alert("경로 안내는 최대 7곳(출발지+경유지5+도착지)까지 가능합니다.");
 
     document.getElementById("wishRouteBox").style.display = "block";
+    document.getElementById("wishRouteTitle").innerText = "🚗 자동차 최적 경로";
     document.getElementById("wishRouteSummary").innerText = "좌표 확인 및 최적 경로 계산 중...";
 
     Promise.all(places.map(resolvePlaceCoords)).then(() => {
@@ -1333,6 +1341,7 @@ function drawWishTransitRoute() {
     if (places.length > 7) return alert("경로 안내는 최대 7곳까지 가능합니다.");
 
     document.getElementById("wishRouteBox").style.display = "block";
+    document.getElementById("wishRouteTitle").innerText = "🚇 대중교통 코스 경로";
     document.getElementById("wishRouteSummary").innerText = "좌표 확인 중...";
     document.getElementById("wishTransitSteps").innerHTML = "";
 
