@@ -835,3 +835,54 @@ main{max-width:1232px;padding:0 16px;margin:28px auto}
   .card-grid .card-meta-line{font-size:11px;padding-top:4px}
   .card-grid .card-wish-btn{width:30px;height:30px}
 }
+
+/* ===== 다듬기: 글꼴 · 선명한 3D · 동 화면 정리 ===== */
+button,input,select{font-family:inherit}
+#topBtn[hidden]{display:none}
+.stage-map{animation:none;perspective:none}
+#dobongSvg{transform:none;filter:none;transition:none}
+.dong-region,.dong-region:hover,.dong-region.selected{filter:none}
+.dong-region path{stroke-width:1.5}
+.dong-region path.side{fill:#08573a;stroke:#08573a}
+.dong-region.selected path.side{fill:#8fabd9;stroke:#8fabd9}
+.dong-region text{font-size:17px}
+.dong-region:hover{transform:translateY(-8px)}
+.dong-region.selected{transform:translateY(-12px)}
+
+#homeSection.picked .detail{display:grid;grid-template-columns:minmax(0,1fr) 440px;column-gap:16px;animation:none}
+.detail-bar{grid-column:1/-1}
+.detail-grid{display:contents}
+.detail .dong-info-body{grid-column:1;background:#fff;color:var(--ink);border-radius:24px;padding:28px 30px;display:flex;flex-direction:column;justify-content:center}
+.detail .dong-info-body h2{color:var(--blue);font-size:38px}
+.detail .dong-info-body p{color:var(--ink-sub);margin-top:10px;font-size:15px}
+.detail .station-badges,.detail .station-badges *:not(.mini-badge){color:var(--ink)!important}
+.detail-grid .dong-mini-map{grid-column:2;grid-row:2;position:static;height:100%;min-height:250px;max-height:none;border:0;border-radius:24px;box-shadow:none}
+.detail-grid .place-section{grid-column:1/-1;margin-top:32px}
+.detail-grid .card-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.detail-grid .card-thumb{height:160px}
+@media (max-width:960px){
+  #homeSection.picked .detail{display:flex;flex-direction:column}
+  .detail .dong-info-body{order:1;border-radius:22px 22px 0 0;padding:18px 18px 14px}
+  .detail .dong-info-body h2{font-size:30px}
+  .detail .dong-info-body p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;margin-top:6px}
+  .detail-grid .dong-mini-map{order:2;height:160px;min-height:160px;flex:none;border:8px solid #fff;border-top:0;border-radius:0 0 22px 22px}
+  .detail-grid .place-section{order:3;margin-top:22px}
+  .detail-grid .card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .stage-map{height:auto}
+  #dobongSvg{height:auto;max-height:340px}
+}
+@media (max-width:640px){
+  .stage{padding:22px 16px 10px;gap:4px;align-content:start}
+  #pickList button{padding:12px 14px}
+  #weatherBox{margin-top:10px}
+  .detail-bar{position:sticky;top:0;z-index:40;flex-wrap:nowrap;gap:6px;background:var(--canvas);margin:0 -12px;padding:8px 12px}
+  .back-btn{flex:none;padding:10px 12px}
+  #dongChips{width:auto;flex:1;gap:4px}
+  #dongChips button{font-size:13px}
+  .detail-bar .back-btn{font-size:0}
+  .detail-bar .back-btn::before{content:"← 지도";font-size:13px}
+  .detail-grid .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .detail-grid .card-thumb{height:112px}
+}

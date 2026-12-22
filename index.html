@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>도봉구 여행 가이드</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-    <link rel="stylesheet" href="styles.css?v=8">
+    <link rel="stylesheet" href="styles.css?v=9">
     <script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=oajp4iaaz3"></script>
 </head>
 <body>
@@ -194,7 +194,7 @@
     </footer>
 
     <button id="topBtn" onclick="goTop()">▲ TOP</button>
-    <script src="script.js?v=8"></script>
+    <script src="script.js?v=9"></script>
 <script>
 (function(){var still=matchMedia('(hover:none),(prefers-reduced-motion:reduce)');
 function tilt(e,sel,k){var el=e.target.closest(sel);if(!el||still.matches)return;var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--ry',x*k+'deg');el.style.setProperty('--rx',-y*k+'deg');}
@@ -217,6 +217,25 @@ Object.keys(dongData).forEach(function(k){var d=dongData[k];
 window.addEventListener('popstate',function(){home.classList.remove('picked')});
 document.querySelector('.menu-btn').addEventListener('click',function(){if(home.classList.contains('picked'))history.back()});
 })();
+</script>
+<script>
+/* 입체 지도: 좌표를 직접 기울여 그려 글자와 선이 선명합니다 */
+window.addEventListener('load',function(){
+  var svg=document.getElementById('dobongSvg'),gs=Array.from(svg.querySelectorAll('.dong-region')),X=[],Y=[];
+  function iso(x,y){var a=-.2,dx=x-180,dy=y-270;return [+(dx*Math.cos(a)-dy*Math.sin(a)).toFixed(1),+((dx*Math.sin(a)+dy*Math.cos(a))*.68).toFixed(1)];}
+  gs.forEach(function(g){
+    var p=g.querySelector('path'),t=g.querySelector('text'),sum=0,n=0;
+    p.setAttribute('d',p.getAttribute('d').replace(/([\d.-]+),([\d.-]+)/g,function(m,x,y){var q=iso(+x,+y);X.push(q[0]);Y.push(q[1]);sum+=q[1];n++;return q.join(',');}));
+    var q=iso(+t.getAttribute('x'),+t.getAttribute('y'));t.setAttribute('x',q[0]);t.setAttribute('y',q[1]);
+    for(var i=14;i>0;i--){var s=p.cloneNode();s.setAttribute('class','side');s.setAttribute('transform','translate(0 '+i+')');g.insertBefore(s,p);}
+    g.dataset.y=sum/n;
+  });
+  function order(){gs.slice().sort(function(a,b){return a.dataset.y-b.dataset.y}).forEach(function(g){g.classList.remove('selected');svg.appendChild(g)});}
+  order();window.addEventListener('popstate',order);
+  var x=Math.min.apply(null,X),y=Math.min.apply(null,Y);
+  svg.setAttribute('viewBox',[x-10,y-24,Math.max.apply(null,X)-x+20,Math.max.apply(null,Y)-y+48].join(' '));
+  var top=document.getElementById('topBtn');function f(){top.hidden=scrollY<400}addEventListener('scroll',f,{passive:true});f();
+});
 </script>
 </body>
 </html>
