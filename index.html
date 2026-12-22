@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>도봉구 여행 가이드</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-    <link rel="stylesheet" href="styles.css?v=6">
+    <link rel="stylesheet" href="styles.css?v=7">
     <script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=oajp4iaaz3"></script>
 </head>
 <body>
     <nav>
         <div class="nav-inner">
-            <span class="brand">도봉.</span>
+            <span class="brand"><img src="logo.svg" alt="">도봉구</span>
             <button class="menu-btn active" onclick="showTab('home', this)">둘러보기</button>
             <button class="menu-btn" onclick="showTab('festival', this)">축제</button>
             <button class="menu-btn" onclick="showTab('stay', this)">숙박</button>
@@ -24,21 +24,21 @@
 
     <main>
         <section id="homeSection">
-            <div class="split">
-                <aside class="map-section">
-                    <div class="svg-map-wrap"><svg id="dobongSvg" viewBox="0 0 360 540" xmlns="http://www.w3.org/2000/svg"></svg></div>
-                    <div id="weatherBox">날씨 불러오는 중...</div>
-                </aside>
-                <div class="split-list">
-                    <div class="dong-info-body">
-                        <div class="dong-title-row">
-                            <h2 id="dongTitle">서울 도봉구</h2>
-                            <div id="dongStations" class="station-badges"><span class="mini-badge line-1">1호선</span><span class="mini-badge line-4">4호선</span><span class="mini-badge line-7">7호선</span></div>
-                        </div>
-                        <p id="dongDesc">지도에서 동을 고르면 명소와 맛집이 표시됩니다.</p>
+            <div class="stage">
+                <i class="cloud c1"></i><i class="cloud c2"></i>
+                <div class="dong-info-body">
+                    <div class="dong-title-row">
+                        <h2 id="dongTitle">서울 도봉구</h2>
+                        <div id="dongStations" class="station-badges"><span class="mini-badge line-1">1호선</span><span class="mini-badge line-4">4호선</span><span class="mini-badge line-7">7호선</span></div>
                     </div>
-                    <div id="dongMiniMap" class="dong-mini-map"></div>
-                    <div class="place-section">
+                    <p id="dongDesc">입체 지도에서 동을 눌러보세요.</p>
+                    <div id="weatherBox">날씨 불러오는 중...</div>
+                </div>
+                <div class="stage-map"><svg id="dobongSvg" viewBox="0 0 360 540" xmlns="http://www.w3.org/2000/svg"></svg></div>
+            </div>
+            <div class="ticker" aria-hidden="true"><div><span>도봉산</span><span>서울창포원</span><span>둘리뮤지엄</span><span>평화문화진지</span><span>원당샘공원</span><span>김수영문학관</span><span>간송옛집</span><span>연산군묘</span><span>도봉산</span><span>서울창포원</span><span>둘리뮤지엄</span><span>평화문화진지</span><span>원당샘공원</span><span>김수영문학관</span><span>간송옛집</span><span>연산군묘</span></div></div>
+            <div id="dongMiniMap" class="dong-mini-map"></div>
+            <div class="place-section">
                         <div class="place-toolbar">
                             <h2 id="placeSectionTitle">도봉구 추천 장소</h2>
                             <div class="sub-filter-bar" id="placeFilterBar">
@@ -50,7 +50,6 @@
                         <div id="placesGrid" class="card-grid"><p class="empty-msg">지도에서 동(도봉동·방학동·쌍문동·창동)을 눌러보세요.</p></div>
                     </div>
                 </div>
-            </div>
         </section>
 
         <section id="festivalSection" class="extra-section">
@@ -192,6 +191,12 @@
     </footer>
 
     <button id="topBtn" onclick="goTop()">▲ TOP</button>
-    <script src="script.js?v=6"></script>
+    <script src="script.js?v=7"></script>
+<script>
+(function(){var still=matchMedia('(hover:none),(prefers-reduced-motion:reduce)');
+function tilt(e,sel,k){var el=e.target.closest(sel);if(!el||still.matches)return;var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--ry',x*k+'deg');el.style.setProperty('--rx',-y*k+'deg');}
+document.addEventListener('pointermove',function(e){tilt(e,'.grid-card',12);tilt(e,'.stage',14);});
+document.addEventListener('pointerout',function(e){var c=e.target.closest('.grid-card');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry');}});})();
+</script>
 </body>
 </html>
