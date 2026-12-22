@@ -712,3 +712,128 @@ footer { background-color: white; border-top: 1px solid var(--line); color: var(
     .nearby-link-btn, .transit-link-btn { padding: 6px 10px; font-size: 12px; }
     #topBtn { right: 12px; bottom: 14px; padding: 8px 13px; font-size: 11px; }
 }
+/* ===== 2026 리디자인 (위 기본 스타일을 덮어씁니다) ===== */
+:root{
+  --pine:#0b7a4b;--pine-dark:#075c38;--pine-mid:#0b7a4b;--sage:#30b878;--sage-soft:#e8f5ee;
+  --canvas:#f5f5f7;--surface:#fff;--ink:#1d1d1f;--ink-sub:#424245;--ink-muted:#6e6e73;--line:#e5e5ea;
+  --fill:#f0f0f3;--ease:cubic-bezier(.22,1,.36,1);
+}
+body{letter-spacing:-.011em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+button,input{font-family:inherit;letter-spacing:inherit}
+:focus-visible{outline:3px solid rgba(11,122,75,.5);outline-offset:2px}
+button:active{transform:scale(.97)}
+
+/* 헤더: 큰 제목 */
+header{background:var(--canvas);color:var(--ink);overflow:visible}
+header::after{display:none}
+header h1{font-weight:800;letter-spacing:-.04em;line-height:1.15}
+#clock{color:var(--ink-muted)}
+#weatherBox{background:#fff;border:0;border-radius:22px;backdrop-filter:none;font-variant-numeric:tabular-nums}
+.weather-day strong{color:var(--ink-muted)}
+
+/* 메뉴: 반투명 세그먼트 */
+nav{background:rgba(245,245,247,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+.menu-btn{font-weight:600;color:var(--ink-muted)}
+.menu-btn:hover{background:rgba(0,0,0,.05);color:var(--ink)}
+.menu-btn.active{background:var(--ink);color:#fff;box-shadow:none}
+
+/* 면과 카드: 테두리 대신 여백 */
+.map-section,.place-section,.extra-section{border:0;box-shadow:none;border-radius:28px}
+.place-section,.extra-section{background:transparent;padding:0}
+.section-head,.place-toolbar,.wish-header-row,.traffic-top-bar{border:0}
+.section-head h2,.place-toolbar h2,.wish-header-row h2{font-weight:800;letter-spacing:-.035em}
+.grid-card{border:0;box-shadow:none;border-radius:24px;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.grid-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.1)}
+.grid-card:hover .card-thumb img{transform:scale(1.03)}
+.card-meta-line{color:var(--ink-muted);font-weight:500}
+.card-cat-badge{box-shadow:none;backdrop-filter:blur(10px)}
+.card-wish-btn{box-shadow:none;background:rgba(255,255,255,.82);backdrop-filter:blur(10px)}
+.card-wish-btn.wished{background:var(--coral)}
+.empty-msg{background:#fff;border-radius:24px;padding:56px 20px}
+
+/* 지도 */
+.map-left{border:0}
+.svg-map-wrap{background:var(--canvas);border:0;border-radius:22px}
+.map-guide-badge{background:#fff;color:var(--ink)}
+.dong-mini-map{border:0;border-radius:22px}
+.dong-region path{fill:#dcebe2;stroke:#fff;stroke-width:4}
+.dong-region:hover{filter:none;transform:scale(1.03)}
+.dong-region:hover path{fill:#bfe0cd;stroke:#fff}
+.dong-region.selected{filter:drop-shadow(0 8px 14px rgba(11,122,75,.3))}
+.dong-region.selected path{fill:var(--pine);stroke:#fff}
+
+/* 버튼 · 입력 */
+.filter-btn,.slide-btn,.delete-btn,.order-btn{background:#e8e8ed;font-weight:600;box-shadow:none}
+.filter-btn.active{background:var(--ink);color:#fff;box-shadow:none}
+.route-calc-btn,.route-calc-btn:hover{background:var(--pine);box-shadow:none;font-weight:600}
+.route-calc-btn:hover{background:var(--pine-dark)}
+.secondary-calc-btn,.secondary-calc-btn:hover{background:var(--sage-soft);border:0;color:var(--pine-dark)}
+.route-open-btn,.transit-link-btn,.nearby-link-btn,.inline-ext-btn{border-color:transparent;background:var(--sage-soft);font-weight:600}
+.live-btn{background:var(--pine);font-weight:600}
+.global-search-box,.bus-search-bar input{background:#fff;border:1px solid transparent;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.global-search-box:focus-within,.bus-search-bar input:focus{border-color:var(--pine);box-shadow:0 0 0 4px rgba(11,122,75,.14)}
+.global-search-box input:focus-visible{outline:0}
+
+/* 교통 · 찜 */
+.common-fare-notice{background:#fff;border:0;border-radius:20px;color:var(--ink-sub)}
+.traffic-card,.wish-card,.subway-line-group{border:0;box-shadow:none;border-radius:20px}
+.traffic-card:hover{transform:none;box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.fare-bar{background:#fff;border:0;border-radius:14px}
+.sub-heading{color:var(--ink);font-size:19px}
+.wish-route-box{background:#fff;border:0;border-radius:24px}
+.order-box{border-color:var(--fill)}
+.course-num{background:var(--ink)}
+
+/* 상세창 */
+.modal-overlay{background:rgba(0,0,0,.4);backdrop-filter:blur(14px)}
+.modal-box{border-radius:28px;animation:modalPop .32s var(--ease)}
+.modal-header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.modal-back-btn,.modal-close,.modal-back-btn:hover,.modal-close:hover{background:var(--fill);color:var(--ink)}
+#modalImg{border:0;border-radius:20px}
+.modal-sub-box{background:var(--canvas);border:0;border-radius:18px}
+
+footer{background:transparent;border:0}
+#topBtn{background:rgba(29,29,31,.8);backdrop-filter:blur(12px);box-shadow:none}
+
+@media (min-width:641px){
+  header{padding:56px 0 28px}
+  header h1{font-size:44px}
+  #clock{font-size:15px;margin-top:8px}
+  #weatherBox{padding:16px 24px}
+  .nav-inner{padding:12px 24px;gap:4px}
+  main{margin:32px auto}
+  .map-section{padding:20px;margin-bottom:56px}
+  .svg-map-wrap{height:400px}
+  .section-head h2,.place-toolbar h2,.wish-header-row h2{font-size:30px}
+  .card-grid{gap:20px}
+  .card-thumb{height:230px}
+  .card-body{padding:20px 22px 22px}
+  .card-body h3{font-size:19px}
+  .card-body p{font-size:14px}
+}
+@media (min-width:641px) and (max-width:960px){
+  .header-inner{align-items:flex-start;text-align:left}
+}
+@media (max-width:640px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  header{padding:28px 0 8px}
+  .header-inner{padding:0 18px;text-align:left;align-items:stretch;gap:16px}
+  header h1{font-size:30px}
+  #weatherBox{padding:12px}
+  /* 하단 탭바: 엄지로 바로 이동 */
+  nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid rgba(0,0,0,.08);border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
+  .nav-inner{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:8px 6px}
+  .menu-btn{background:transparent;font-size:12px;padding:12px 0;border-radius:14px}
+  .menu-btn.active{background:var(--sage-soft);color:var(--pine-dark);font-weight:800}
+  .menu-btn .count-badge{position:absolute;margin:-10px 0 0 -2px;background:var(--coral);color:#fff}
+  main{padding:0 14px}
+  .place-section,.extra-section{padding:0}
+  .card-thumb{height:130px}
+  .grid-card{border-radius:18px}
+  .modal-overlay{padding:0;align-items:flex-end}
+  .modal-box{width:100%;border-radius:28px 28px 0 0;animation-name:sheetUp}
+  .modal-body{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  #topBtn{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

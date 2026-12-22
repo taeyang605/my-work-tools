@@ -411,7 +411,7 @@ function initDongMiniMap() {
         const path = dongData[key].polygon.map(([lat, lng]) => new naver.maps.LatLng(lat, lng));
         const poly = new naver.maps.Polygon({
             map: dongMiniMap, paths: path,
-            fillColor: "#52b788", fillOpacity: 0.12, strokeColor: "#64748b", strokeOpacity: 0.6, strokeWeight: 1.5, clickable: true
+            fillColor: "#30b878", fillOpacity: 0.12, strokeColor: "#64748b", strokeOpacity: 0.6, strokeWeight: 1.5, clickable: true
         });
         naver.maps.Event.addListener(poly, "click", () => selectDong(key));
         dongPolygons[key] = poly;
@@ -425,9 +425,9 @@ function updateDongMiniMap(selectedKey) {
     Object.keys(dongPolygons).forEach((key) => {
         const isSel = key === selectedKey;
         dongPolygons[key].setOptions({
-            fillColor: isSel ? "#1b4332" : "#52b788",
+            fillColor: isSel ? "#0b7a4b" : "#30b878",
             fillOpacity: isSel ? 0.24 : 0.06,
-            strokeColor: isSel ? "#1b4332" : "#94a3b8",
+            strokeColor: isSel ? "#0b7a4b" : "#94a3b8",
             strokeOpacity: isSel ? 0.95 : 0.45,
             strokeWeight: isSel ? 3 : 1.5,
             zIndex: isSel ? 10 : 1
@@ -818,7 +818,7 @@ function loadNearbyTransit(lat, lng) {
                         zIndex: 10,
                         title: `버스정류장: ${safeNm}`,
                         icon: {
-                            content: `<div style="background:#1b4332;color:white;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:12px;border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.3);white-space:nowrap;">🚌 ${safeNm}</div>`,
+                            content: `<div style="background:#0b7a4b;color:white;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:12px;border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.3);white-space:nowrap;">🚌 ${safeNm}</div>`,
                             anchor: new naver.maps.Point(32, 15)
                         }
                     });
@@ -1315,7 +1315,7 @@ function drawWishRoute() {
             bounds.extend(pt);
             return pt;
         });
-        new naver.maps.Polyline({ map, path: pathCoords, strokeColor: "#1b4332", strokeWeight: 5 });
+        new naver.maps.Polyline({ map, path: pathCoords, strokeColor: "#0b7a4b", strokeWeight: 5 });
         places.forEach((p, i) => new naver.maps.Marker({ position: new naver.maps.LatLng(p.lat, p.lng), map, title: `${i + 1}번: ${p.title}` }));
         map.fitBounds(bounds, { top: 30, right: 30, bottom: 30, left: 30 });
     }).catch((err) => {
@@ -1488,7 +1488,7 @@ function drawWalkFallbackMap(p1, p2) {
     const map = new naver.maps.Map("wishMap", { center: pt1, zoom: 16 });
     new naver.maps.Marker({ position: pt1, map, title: `출발: ${p1.title}` });
     new naver.maps.Marker({ position: pt2, map, title: `도착: ${p2.title}` });
-    new naver.maps.Polyline({ map, path: [pt1, pt2], strokeColor: "#1b4332", strokeWeight: 4, strokeStyle: "shortdash" });
+    new naver.maps.Polyline({ map, path: [pt1, pt2], strokeColor: "#0b7a4b", strokeWeight: 4, strokeStyle: "shortdash" });
     map.fitBounds(new naver.maps.LatLngBounds(pt1, pt2), { top: 45, right: 45, bottom: 45, left: 45 });
 }
 
