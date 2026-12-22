@@ -869,3 +869,5 @@ button,input,select{font-family:inherit}
 #homeSection #placesGrid .card-thumb::after{left:15px;top:calc(50% + 18px);bottom:auto}
 #homeSection #placesGrid .card-wish-btn{top:calc(50% - 16px);bottom:auto;right:10px}
 @media (max-width:640px){#homeSection #placesGrid .card-thumb::after{top:calc(50% + 12px)}}
+/* 위치를 찾지 못한 곳은 번호를 회색으로 */
+#homeSection #placesGrid .nopin .card-thumb::after{background:#9aa3b5}
